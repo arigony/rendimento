@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Página interativa sobre cálculo de rendimento em síntese orgânica com reagente limitante, simulador, quiz e modo desafio." />
+  <title>Química do Rendimento — síntese orgânica interativa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <div class="molecule molecule-a">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="molecule molecule-b">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <svg class="lab-svg" viewBox="0 0 1200 800" preserveAspectRatio="none">
+      <g opacity="0.22">
+        <path d="M130 620 h150" />
+        <path d="M205 250 v220 l-70 130 a26 26 0 0 0 23 38 h94 a26 26 0 0 0 23-38 l-70-130 V250" />
+        <path d="M840 620 h200" />
+        <path d="M930 170 v220 l-90 190 a30 30 0 0 0 27 43 h126 a30 30 0 0 0 27-43 l-90-190 V170" />
+        <path d="M530 620 h180" />
+        <path d="M620 210 v280" />
+        <circle cx="620" cy="185" r="34" />
+        <path d="M570 520 h100" />
+      </g>
+    </svg>
+  </div>
+
+  <header class="hero reveal">
+    <div class="wrap hero-grid">
+      <section class="hero-copy panel strong-panel">
+        <p class="superline">⚗️ Química Orgânica Experimental + Estequiometria + Aprendizagem Ativa</p>
+        <h1>Química do Rendimento: como transformar medidas de bancada em produto teórico e % de rendimento</h1>
+        <p class="hero-text">
+          Uma página interativa para ensino universitário mostrando a sequência conceitual do cálculo de rendimento:
+          <strong>volume e massa</strong> → <strong>densidade</strong> → <strong>mols</strong> → <strong>reagente limitante</strong> → <strong>massa teórica</strong> → <strong>rendimento percentual</strong>.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#sim1">Iniciar exploração</a>
+          <a class="btn secondary" href="#desafio">Ir para o modo desafio</a>
+        </div>
+      </section>
+
+      <aside class="hero-side panel">
+        <div class="hero-kpis">
+          <article>
+            <span>Preparações</span>
+            <strong>5 clássicas</strong>
+          </article>
+          <article>
+            <span>Modo desafio</span>
+            <strong>140 s</strong>
+          </article>
+          <article>
+            <span>Ranking local</span>
+            <strong>da turma</strong>
+          </article>
+          <article>
+            <span>Foco</span>
+            <strong>celular + aula</strong>
+          </article>
+        </div>
+        <div class="hero-formula">
+          <span>volume × densidade = massa</span>
+          <span>massa ÷ MM = mols</span>
+          <span>mols ÷ coeficiente = limitante</span>
+          <span>% = real ÷ teórico × 100</span>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main class="wrap main-content">
+    <section id="sim1" class="section reveal">
+      <p class="kicker">Simulação 1 — Da bancada aos mols</p>
+      <h2>Escolha uma preparação e ajuste as medidas como se estivesse no laboratório</h2>
+      <p class="lead">A ideia didática aqui é mostrar que o maior volume nem sempre corresponde à maior quantidade química disponível para reação.</p>
+
+      <div class="panel section-panel">
+        <div class="experiment-head">
+          <div>
+            <label for="reactionSelect" class="field-label">Preparação clássica</label>
+            <select id="reactionSelect"></select>
+          </div>
+          <div class="chip-line" id="equationChip">—</div>
+        </div>
+
+        <div class="experiment-summary">
+          <article>
+            <span>Produto-alvo</span>
+            <strong id="productName">—</strong>
+          </article>
+          <article class="wide">
+            <span>Cenário de aula</span>
+            <strong id="reactionContext">—</strong>
+          </article>
+        </div>
+
+        <div id="benchControls" class="bench-controls"></div>
+      </div>
+    </section>
+
+    <section class="concept reveal">
+      <div class="panel concept-panel">
+        <p class="kicker">Conceito-chave</p>
+        <h2>O reagente limitante não é definido por “quem parece ter mais”, mas pela menor disponibilidade reacional</h2>
+        <p>
+          Em síntese orgânica, o ponto central é comparar <strong>mols ÷ coeficiente estequiométrico</strong>.
+          Isso evita erros comuns quando os estudantes observam apenas massa bruta ou volume medido.
+        </p>
+        <div class="concept-chain">
+          <span>Medida na bancada</span>
+          <span>Densidade</span>
+          <span>Massa</span>
+          <span>Mols</span>
+          <span>mols ÷ coeficiente</span>
+          <span>Limitante</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="sim2" class="section reveal">
+      <p class="kicker">Simulação 2 — Reagente limitante</p>
+      <h2>Veja nas barras quem realmente controla a formação do produto</h2>
+      <p class="lead">Quanto menor a barra de disponibilidade reacional, menor a quantidade máxima de produto que pode ser formada.</p>
+
+      <div class="two-col">
+        <article class="panel">
+          <div id="limitHeadline" class="limit-headline"></div>
+          <div id="barArena" class="bar-arena"></div>
+        </article>
+        <article class="panel insights-panel">
+          <h3>Leitura rápida</h3>
+          <div id="insightGrid" class="insight-grid"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="sim3" class="section reveal">
+      <p class="kicker">Simulação 3 — Linha do processo</p>
+      <h2>Clique nas etapas para acompanhar a narrativa do cálculo</h2>
+      <p class="lead">Excelente para conduzir a aula em ritmo de investigação com os estudantes.</p>
+
+      <div class="process-shell panel">
+        <div id="processTabs" class="process-tabs"></div>
+        <article id="processStage" class="process-stage"></article>
+      </div>
+    </section>
+
+    <section id="sim4" class="section reveal">
+      <p class="kicker">Simulação 4 — Simulador de rendimento</p>
+      <h2>Informe a massa isolada e observe o cálculo completo do rendimento</h2>
+      <p class="lead">Aqui o estudante conecta a etapa experimental ao resultado quantitativo final.</p>
+
+      <div class="two-col">
+        <article class="panel yield-input-panel">
+          <label class="field-label" for="isolatedMass">Massa isolada do produto (g)</label>
+          <input id="isolatedMass" type="number" min="0" step="0.01" />
+          <p class="mini-help">Exemplo: massa seca após filtração, lavagem e recristalização.</p>
+          <div class="button-row">
+            <button class="btn primary" id="calcYieldBtn" type="button">Calcular rendimento</button>
+            <button class="btn secondary" id="loadDefaultBtn" type="button">Usar massa do exemplo</button>
+          </div>
+          <div class="metric-row">
+            <article>
+              <span>Massa teórica</span>
+              <strong id="theoreticalMassMini">—</strong>
+            </article>
+            <article>
+              <span>Reagente limitante</span>
+              <strong id="limitingMini">—</strong>
+            </article>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div id="yieldVisual" class="yield-visual empty">Clique em <strong>Calcular rendimento</strong> para abrir o resultado.</div>
+          <div id="yieldExplain" class="yield-explain empty">Os detalhes do cálculo aparecerão aqui.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <p class="kicker">Quiz rápido</p>
+      <h2>Uma checagem conceitual antes do modo desafio</h2>
+      <p class="lead">Feedback imediato para fixar a lógica do reagente limitante.</p>
+
+      <div class="panel quick-quiz">
+        <p class="quick-question">Em uma reação com estequiometria 2:1, por que não basta comparar apenas os mols brutos dos reagentes?</p>
+        <div class="quick-options" id="quickQuizOptions">
+          <button type="button" data-quick="0">Porque o que importa é a massa em gramas.</button>
+          <button type="button" data-quick="1">Porque é preciso dividir os mols pelo coeficiente estequiométrico.</button>
+          <button type="button" data-quick="2">Porque a densidade substitui a massa molar.</button>
+          <button type="button" data-quick="3">Porque o reagente com maior volume sempre limita.</button>
+        </div>
+        <div id="quickQuizFeedback" class="quick-feedback">Selecione uma alternativa.</div>
+      </div>
+    </section>
+
+    <section id="desafio" class="section reveal">
+      <p class="kicker">Modo desafio — Missão Rendimento</p>
+      <h2>Agora o conteúdo vira experiência</h2>
+      <p class="lead">O estudante informa seu nome, responde em tempo real e acompanha a pontuação final. O ranking fica salvo no próprio navegador do aparelho.</p>
+
+      <div class="challenge-grid">
+        <article class="panel challenge-control">
+          <h3>Começar o desafio</h3>
+          <label class="field-label" for="studentName">Nome do estudante</label>
+          <input id="studentName" type="text" maxlength="24" placeholder="Ex.: Bruna" />
+          <div class="button-row">
+            <button class="btn primary" id="startChallengeBtn" type="button">Iniciar desafio</button>
+            <button class="btn secondary" id="nextQuestionBtn" type="button" disabled>Próxima questão</button>
+            <button class="btn ghost" id="resetChallengeBtn" type="button">Reiniciar jogo</button>
+          </div>
+          <div class="challenge-stats">
+            <article><span>Pontuação</span><strong id="challengeScore">0 pts</strong></article>
+            <article><span>Tempo</span><strong id="challengeTime">140 s</strong></article>
+            <article><span>Questão</span><strong id="challengeProgress">0/5</strong></article>
+          </div>
+        </article>
+
+        <article class="panel challenge-stage">
+          <h3 id="challengeTitle">Pronto para jogar?</h3>
+          <p id="challengePrompt">Clique em <strong>Iniciar desafio</strong> para abrir as perguntas.</p>
+          <div id="challengeOptions" class="challenge-options"></div>
+          <div id="challengeFeedback" class="challenge-feedback hidden"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <p class="kicker">Ranking da turma</p>
+      <h2>Os melhores resultados ficam registrados neste dispositivo</h2>
+      <div class="panel ranking-panel">
+        <ol id="rankingList" class="ranking-list"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer reveal">
+    <div class="panel footer-panel">
+      Material didático interativo • foco em compreensão conceitual • adequado para aula universitária e uso em celular
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
